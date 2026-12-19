@@ -4,12 +4,12 @@ from fastapi import FastAPI
 
 from app.core.config import settings
 from app.db.session import Base, engine
-from app.models.job_model import Job  # noqa: F401
+from app.models.job_model import Job  
 
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):
-    # For learning/local development. Use Alembic migrations in production.
+   
     Base.metadata.create_all(bind=engine)
     yield
 
