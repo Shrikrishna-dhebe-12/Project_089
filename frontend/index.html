@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>JobRadar Dashboard</title>
+  <link rel="stylesheet" href="styles.css" />
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#">Job<span>Radar</span></a>
+    <button id="scan-button" class="button button-primary">Run scan</button>
+  </header>
+
+  <main class="container">
+    <section class="intro">
+      <div>
+        <p class="eyebrow">YOUR CAREER DASHBOARD</p>
+        <h1>Find your next opportunity.</h1>
+        <p class="muted">Your latest jobs, ranked by AI match score.</p>
+      </div>
+      <p id="status-message" class="status" role="status"></p>
+    </section>
+
+    <section class="stats-grid" aria-label="Job statistics">
+      <article class="stat-card">
+        <p>Total jobs</p>
+        <strong id="total-jobs">—</strong>
+      </article>
+      <article class="stat-card">
+        <p>Strong matches</p>
+        <strong id="strong-matches">—</strong>
+      </article>
+      <article class="stat-card">
+        <p>Added today</p>
+        <strong id="jobs-today">—</strong>
+      </article>
+    </section>
+
+    <section class="jobs-section">
+      <div class="section-heading">
+        <div>
+          <h2>Recommended jobs</h2>
+          <p class="muted">Review matches and open the original listing.</p>
+        </div>
+        <label class="search">
+          <span class="sr-only">Search jobs</span>
+          <input id="search-input" type="search" placeholder="Search title or company" />
+        </label>
+      </div>
+
+      <div id="jobs-list" class="jobs-list" aria-live="polite">
+        <p class="empty-state">Loading jobs…</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">JobRadar · AI-assisted job discovery</footer>
+</body>
+</html>
