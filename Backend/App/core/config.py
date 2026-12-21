@@ -1,4 +1,22 @@
-from pydantic_settings import BaseSettings, SettingsConfigDict
+import importlib
+
+
+try:
+    pydantic_settings = importlib.import_module("pydantic_settings")
+    BaseSettings = pydantic_settings.BaseSettings
+    SettingsConfigDict = getattr(pydantic_settings, "SettingsConfigDict", lambda **values: values)
+except ImportError:
+    try:
+        pydantic = importlib.import_module("pydantic")
+        BaseSettings = pydantic.BaseSettings
+
+        def SettingsConfigDict(**values):
+            return values
+    except ImportError:
+        BaseSettings = object
+
+        def SettingsConfigDict(**values):
+            return values
 
 
 class Settings(BaseSettings):
@@ -13,6 +31,11 @@ class Settings(BaseSettings):
         env_file_encoding="utf-8",
         extra="ignore",
     )
+
+    class Config:
+        env_file = ".env"
+        env_file_encoding = "utf-8"
+        extra = "ignore"
 
 
 settings = Settings()
