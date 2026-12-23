@@ -9,26 +9,27 @@ services:
       - "5432:5432"
     volumes:
       - postgres_data:/var/lib/postgresql/data
-    healthcheck:
-      test: ["CMD-SHELL", "pg_isready -U jobradar -d jobradar"]
-      interval: 5s
-      timeout: 5s
-      retries: 10
 
   backend:
-    build:
-      context: ./backend
+    build: ./backend
     environment:
       DATABASE_URL: postgresql+psycopg://jobradar:jobradar_dev_password@db:5432/jobradar
-      AI_API_KEY: ${AI_API_KEY:-}
-      AI_MODEL: ${AI_MODEL:-gpt-4o-mini}
-      N8N_WEBHOOK_URL: ${N8N_WEBHOOK_URL:-}
       ALLOWED_ORIGINS: http://localhost:5500,http://127.0.0.1:5500
     ports:
       - "8000:8000"
     depends_on:
-      db:
-        condition: service_healthy
+      - db
+
+  n8n:
+    image: docker.n8n.io/n8nio/n8n:latest
+    ports:
+      - "5678:5678"
+    environment:
+      N8N_ENCRYPTION_KEY: change-this-to-a-long-random-secret
+      GENERIC_TIMEZONE: Asia/Kolkata
+    volumes:
+      - n8n_data:/home/node/.n8n
 
 volumes:
   postgres_data:
+  n8n_data:
