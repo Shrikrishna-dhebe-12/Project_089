@@ -3,7 +3,7 @@ import re
 
 import httpx
 
-from core.config import settings
+from ..core.config import settings
 
 
 def _fallback_score(job_title: str, job_description: str, profile: dict) -> dict:

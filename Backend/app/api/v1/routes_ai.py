@@ -1,22 +1,14 @@
 from fastapi import APIRouter
 
-from schemas.ai_schema import (
+from ...schemas.ai_schema import (
     DraftPitchRequest,
     DraftPitchResponse,
     MatchScoreRequest,
     MatchScoreResponse,
 )
 
-from schemas.schemaAi import (
-    DraftPitchRequest,
-    DraftPitchResponse,
-    MatchScoreRequest,
-    MatchScoreResponse,
-)
-from services.ai_scoring_service import draft_pitch, score_match
-from services.ai_scoring_service import draft_pitch, score_match
+from ...services.ai_scoring_service import draft_pitch, score_match
 
-router = APIRouter(prefix="/ai", tags=["AI"])
 router = APIRouter(prefix="/ai", tags=["AI"])
 
 

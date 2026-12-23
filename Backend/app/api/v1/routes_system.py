@@ -1,10 +1,7 @@
 from fastapi import APIRouter, HTTPException
 
-from services.n8n_bridge_service import trigger_scan
+from ...services.n8n_bridge_service import trigger_scan
 
-from services.n8n_bridge_service import trigger_scan
-
-router = APIRouter(tags=["system"])
 router = APIRouter(tags=["system"])
 
 

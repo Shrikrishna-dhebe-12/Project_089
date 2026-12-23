@@ -2,27 +2,16 @@ from fastapi import APIRouter, Depends, HTTPException, Query
 from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm import Session
 
-from db.session import get_db
-from repositories.job_repository import (
+from ...db.session import get_db
+from ...repositories.job_repository import (
     create_job,
     get_by_url_hash,
     get_job_stats,
     list_jobs,
 )
-from schemas.job_schema import IngestResult, JobIngest, JobList
-from services.dedupe_service import create_url_hash
+from ...schemas.job_schema import IngestResult, JobIngest, JobList
+from ...services.dedupe_service import create_url_hash
 
-from db.session import get_db
-from repositories.job_repository import (
-    create_job,
-    get_by_url_hash,
-    get_job_stats,
-    list_jobs,
-)
-from schemas.job_schema import IngestResult, JobIngest, JobList
-from services.dedupe_service import create_url_hash
-
-router = APIRouter(prefix="/jobs", tags=["jobs"])
 router = APIRouter(prefix="/jobs", tags=["jobs"])
 
 
